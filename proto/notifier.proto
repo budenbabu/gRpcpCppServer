@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package notifier;
+
+service NotifierService
+{
+    rpc Stream(stream ClientMessage)
+        returns (stream ServerMessage);
+}
+
+message ClientMessage
+{
+    oneof payload
+    {
+        CoverPrice cover_price = 1;
+        SubscribeRequest subscribe=2;        
+        Heartbeat heartbeat = 3;
+    }
+}
+
+message ServerMessage
+{
+    oneof payload
+    {
+        TradeNotification trade = 1;
+        SubscriptionResponse subscription=2;
+        HeartbeatResponse heartbeat=3;
+    }
+}
+
+message TradeNotification
+{
+    uint64 login = 1;
+    uint64 deal = 2;
+    uint64 position = 3;
+    string symbol = 4;
+    double volume = 5;
+    double open_price = 6;
+    string action = 7;
+}
+
+message CoverPrice
+{
+    uint64 position = 1;
+    double cover_price = 2;
+    string lp_name = 3;
+    int64 timestamp = 4;
+}
+
+message Heartbeat
+{
+}
+
+enum SubscriptionType {
+    SUBSCRIPTION_NONE = 0;
+    SUBSCRIPTION_LOGIN = 1;
+    SUBSCRIPTION_ALL = 2;
+}
+
+message SubscribeRequest {
+    uint64 login = 1;
+    SubscriptionType type=2;
+}
+
+message HeartbeatResponse {
+    bool success = 1;
+    int64 timestamp = 2;
+}
+
+message SubscriptionResponse {
+    bool success = 1;
+    uint64 login = 2;
+    string message = 3;
+}

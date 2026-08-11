@@ -1,0 +1,8 @@
+#pragma once
+
+class ITradeEventSource{
+public:
+    virtual ~ITradeEventSource()=default;
+    virtual void start()=0;
+    virtual void stop()=0;
+};
