@@ -64,6 +64,7 @@ void GrpcSession::HandleWrite(bool ok)
 
 }
 
+
 void GrpcSession::HandleMessage()
 {
     // Logger::Info("[SESSION] payload_case = ",static_cast<int>(m_request.payload_case()));
@@ -82,6 +83,11 @@ void GrpcSession::HandleMessage()
             using enum notifier::SubscriptionType;
 
             case SUBSCRIPTION_ALL:{
+                if(!m_author.CanSubscribeAll(request.clientid())){
+                    Logger::Info("[AUTHZ] Subscribe-all denied. Client=",request.clientid());                            
+                    SendSubscriptionResponse(false,0,"Not authorized for all logins");                    
+                    break;
+                }
                 SubscribAll();
                 SendSubscriptionResponse(true,0,"Subcribed to all logins");
                 break;
@@ -89,6 +95,11 @@ void GrpcSession::HandleMessage()
             case SUBSCRIPTION_LOGIN:{
                 if(request.login()==0){
                     SendSubscriptionResponse(false,0,"Login ID is invaild");
+                    break;
+                }                
+                if(!m_author.CanSubscribe(request.clientid(),request.login())){
+                    Logger::Info("[AUTHZ] Subscription denied. Client=",request.clientid()," Login=",request.login());
+                    SendSubscriptionResponse(false,request.login(),"Not authorized for this login");                    
                     break;
                 }
                 Subscribe(request.login());
@@ -182,8 +193,8 @@ void GrpcSession::SendSubscriptionResponse(bool success, std::uint64_t login, st
 }
 
 GrpcSession::GrpcSession(notifier::NotifierService::AsyncService &service, grpc::ServerCompletionQueue &queue,
-    GrpcSessionManager &sessionManager,IAuthenticator& auth) : m_completionQueue(queue), m_service(service), 
-    m_manager(sessionManager),m_auth(auth),m_stream(&m_context), m_readTag(*this), m_writeTag(*this), m_finishTag(*this)
+    GrpcSessionManager &sessionManager,IAuthenticator& auth,IAuthorizer& author) : m_completionQueue(queue), m_service(service), 
+    m_manager(sessionManager),m_auth(auth),m_stream(&m_context),m_author(author), m_readTag(*this), m_writeTag(*this), m_finishTag(*this)
 {
     Logger::Info("[SESSION Created");
 }
@@ -279,7 +290,7 @@ void GrpcSession::Proceed(bool ok)
         return;
     }
     m_authenticated=true;
-    auto* next=new GrpcSession(m_service,m_completionQueue,m_manager,m_auth);
+    auto* next=new GrpcSession(m_service,m_completionQueue,m_manager,m_auth,m_author);
     next->start();
     m_sessionId=m_manager.Register(this);
     m_state=State::Conneted;

@@ -53,5 +53,10 @@ add_executable(multipleTradeService main.cpp
     Dispatcher/GrpcNotificationDispatcher.h
     Auth/IAuthenticator.h
     Auth/Authenticator.h
-    Auth/Authenticator.cpp)
+    Auth/Authenticator.cpp
+    Auth/AuthorizationOptions.h
+    Auth/AuthorizationOptions.cpp
+    Auth/IAuthorizer.h
+    Auth/ConfigAuthorizer.h
+    Auth/ConfigAuthorizer.cpp)
 

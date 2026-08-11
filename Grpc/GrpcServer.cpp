@@ -3,8 +3,8 @@
 // GrpcServer::GrpcServer(std::string host, std::uint16_t port, GrpcSessionManager & manager):
 //     m_host(std::move(host)),m_port(port),m_sessionManager(manager){}
 
-GrpcServer::GrpcServer(AppCofig &config, GrpcSessionManager &manager,IAuthenticator& auth,GrpcNotificationDispatcher& dispatcher):
-    m_host(config.m_host),m_port(config.m_port),m_sessionManager(manager),m_dispatcher(dispatcher),m_auth(auth){}
+GrpcServer::GrpcServer(AppCofig &config, GrpcSessionManager &manager,IAuthenticator& auth,IAuthorizer& m_author,GrpcNotificationDispatcher& dispatcher):
+    m_host(config.m_host),m_port(config.m_port),m_sessionManager(manager),m_dispatcher(dispatcher),m_auth(auth),m_author(m_author){}
 
 GrpcServer::~GrpcServer()
 {
@@ -23,7 +23,7 @@ void GrpcServer::start()
     if(!m_server) throw std::runtime_error("Failed to start gRPC server");
     Logger::Info("[GRPC] Listening on ", address);
 
-    auto* session=new GrpcSession(m_service,*m_queue,m_sessionManager,m_auth);
+    auto* session=new GrpcSession(m_service,*m_queue,m_sessionManager,m_auth,m_author);
     Logger::Info("new Session created");
     session->start();
     Logger::Info("[GRPC] Initial session create");

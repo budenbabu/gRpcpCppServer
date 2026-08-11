@@ -5,6 +5,7 @@
 #include "ICompletionHandler.h"
 #include "GrpcSessionManager.h"
 #include "../Auth/IAuthenticator.h"
+#include "../Auth/IAuthorizer.h"
 
 #pragma warning(push)
 #pragma warning(disable: 4251)
@@ -25,6 +26,7 @@ class GrpcSession final : public ICompletionHandler{
     Stream m_stream;
     GrpcSessionManager& m_manager;
     IAuthenticator& m_auth;
+    IAuthorizer& m_author;
     notifier::ClientMessage m_request;
     std::deque<notifier::ServerMessage> m_writeMessages;
     State m_state{State::Create};
@@ -96,7 +98,7 @@ class GrpcSession final : public ICompletionHandler{
 public:
 
     GrpcSession(notifier::NotifierService::AsyncService& serverice,grpc::ServerCompletionQueue& compltionQueue,
-        GrpcSessionManager& sessionManager,IAuthenticator& auth);
+        GrpcSessionManager& sessionManager,IAuthenticator& auth,IAuthorizer& author);
     ~GrpcSession()override=default;
     GrpcSession(const GrpcSession&)=delete;
     GrpcSession* operator=(const GrpcSession&)=delete;

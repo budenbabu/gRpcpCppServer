@@ -59,7 +59,8 @@ enum SubscriptionType {
 
 message SubscribeRequest {
     uint64 login = 1;
-    SubscriptionType type=2;
+    string clientid=2;
+    SubscriptionType type=3;
 }
 
 message HeartbeatResponse {

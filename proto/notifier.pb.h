@@ -768,9 +768,26 @@ class SubscribeRequest final
 
   // accessors -------------------------------------------------------
   enum : int {
+    kClientidFieldNumber = 2,
     kLoginFieldNumber = 1,
-    kTypeFieldNumber = 2,
+    kTypeFieldNumber = 3,
   };
+  // string clientid = 2;
+  void clear_clientid() ;
+  const std::string& clientid() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_clientid(Arg_&& arg, Args_... args);
+  std::string* mutable_clientid();
+  PROTOBUF_NODISCARD std::string* release_clientid();
+  void set_allocated_clientid(std::string* value);
+
+  private:
+  const std::string& _internal_clientid() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_clientid(
+      const std::string& value);
+  std::string* _internal_mutable_clientid();
+
+  public:
   // uint64 login = 1;
   void clear_login() ;
   ::uint64_t login() const;
@@ -781,7 +798,7 @@ class SubscribeRequest final
   void _internal_set_login(::uint64_t value);
 
   public:
-  // .notifier.SubscriptionType type = 2;
+  // .notifier.SubscriptionType type = 3;
   void clear_type() ;
   ::notifier::SubscriptionType type() const;
   void set_type(::notifier::SubscriptionType value);
@@ -796,8 +813,8 @@ class SubscribeRequest final
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      1, 2, 0,
-      0, 2>
+      2, 3, 0,
+      42, 2>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -814,6 +831,7 @@ class SubscribeRequest final
     inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
                           ::google::protobuf::Arena* arena, const Impl_& from,
                           const SubscribeRequest& from_msg);
+    ::google::protobuf::internal::ArenaStringPtr clientid_;
     ::uint64_t login_;
     int type_;
     ::google::protobuf::internal::CachedSize _cached_size_;
@@ -2795,7 +2813,55 @@ inline void SubscribeRequest::_internal_set_login(::uint64_t value) {
   _impl_.login_ = value;
 }
 
-// .notifier.SubscriptionType type = 2;
+// string clientid = 2;
+inline void SubscribeRequest::clear_clientid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.clientid_.ClearToEmpty();
+}
+inline const std::string& SubscribeRequest::clientid() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:notifier.SubscribeRequest.clientid)
+  return _internal_clientid();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void SubscribeRequest::set_clientid(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.clientid_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:notifier.SubscribeRequest.clientid)
+}
+inline std::string* SubscribeRequest::mutable_clientid() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_clientid();
+  // @@protoc_insertion_point(field_mutable:notifier.SubscribeRequest.clientid)
+  return _s;
+}
+inline const std::string& SubscribeRequest::_internal_clientid() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.clientid_.Get();
+}
+inline void SubscribeRequest::_internal_set_clientid(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.clientid_.Set(value, GetArena());
+}
+inline std::string* SubscribeRequest::_internal_mutable_clientid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.clientid_.Mutable( GetArena());
+}
+inline std::string* SubscribeRequest::release_clientid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:notifier.SubscribeRequest.clientid)
+  return _impl_.clientid_.Release();
+}
+inline void SubscribeRequest::set_allocated_clientid(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.clientid_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.clientid_.IsDefault()) {
+    _impl_.clientid_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:notifier.SubscribeRequest.clientid)
+}
+
+// .notifier.SubscriptionType type = 3;
 inline void SubscribeRequest::clear_type() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.type_ = 0;

@@ -11,6 +11,7 @@
 #include "GrpcSessionManager.h"
 #include "../Dispatcher/GrpcNotificationDispatcher.h"
 #include "../Auth/IAuthenticator.h"
+#include "../Auth/IAuthorizer.h"
 
 
 
@@ -27,12 +28,13 @@ class GrpcServer{
     GrpcSessionManager& m_sessionManager;
     GrpcNotificationDispatcher& m_dispatcher;
     IAuthenticator& m_auth;
+    IAuthorizer& m_author;
     notifier::NotifierService::AsyncService m_service;
     std::unique_ptr<grpc::ServerCompletionQueue> m_queue;
     std::unique_ptr<grpc::Server> m_server;
     std::atomic_bool m_stopping{false};
 public:
-    GrpcServer(AppCofig& config,GrpcSessionManager& manager,IAuthenticator& auth,GrpcNotificationDispatcher& dispatcher);
+    GrpcServer(AppCofig& config,GrpcSessionManager& manager,IAuthenticator& auth,IAuthorizer& author,GrpcNotificationDispatcher& dispatcher);
     ~GrpcServer();
     GrpcServer(const GrpcServer&)=delete;
     GrpcServer& operator=(const GrpcServer&)=delete;

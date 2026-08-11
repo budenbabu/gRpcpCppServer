@@ -6,6 +6,9 @@
 #include "../Signals/TradeSignals.h"
 #include "../Dispatcher/GrpcNotificationDispatcher.h"
 #include "../Auth/Authenticator.h"
+#include "../Auth/AuthorizationOptions.h"
+#include "../Auth/ConfigAuthorizer.h"
+
 
 namespace di=boost::di;
 
@@ -15,7 +18,9 @@ inline auto ApplicationModule(){
         di::bind<std::string>().named<HOST>().to(static_cast<std::string>("localhost")),
         di::bind<std::uint16_t>().named<PORT>().to(static_cast<std::uint16_t>(50051)),
         di::bind<AppCofig>().in(di::singleton),
+        di::bind<AuthorizationOptions>().in(di::singleton),
         di::bind<IAuthenticator>().to<Authenticator>().in(di::singleton),
+        di::bind<IAuthorizer>().to<ConfigAuthorizer>().in(di::singleton),
         di::bind<GrpcSessionManager>().in(di::singleton),        
         di::bind<GrpcNotificationDispatcher>().in(di::singleton),       
         di::bind<ITradeNotificationPublisher>().to<GrpcTradeNotificationPublisher>().in(di::singleton),
