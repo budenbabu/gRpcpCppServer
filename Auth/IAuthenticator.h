@@ -5,5 +5,5 @@
 class IAuthenticator{
 public:
     virtual ~IAuthenticator()=default;
-    virtual bool Authentication(const grpc::ServerContext& context)const=0;
+    virtual std::optional<std::string> Authentication(const grpc::ServerContext& context)const=0;
 };

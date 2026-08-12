@@ -1,0 +1,24 @@
+{
+  "clients": {
+    "clientA": {
+      "apiKey": "key-client-a",
+      "allowAll": false,
+      "allowedLogins": [
+        2096572082,
+        2096572085
+      ]
+    },
+    "clientB": {
+      "apiKey": "key-client-b",
+      "allowAll": false,
+      "allowedLogins": [
+        2096572090
+      ]
+    },
+    "admin": {
+      "apiKey": "key-admin",
+      "allowAll": true,
+      "allowedLogins": []
+    }
+  }
+}

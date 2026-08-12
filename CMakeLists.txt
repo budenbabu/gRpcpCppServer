@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(BOOST_ROOT "E:\\boost_1_91_0")
+set(NLOHMANN "E:\\json-develop\\include")
 set(BOOST_DI_ROOT "E:\\local\\di-cpp14\\di-cpp14")
 set(VCPKG_ROOT "E:\\vcpkg\\installed\\x64-windows")
 
@@ -14,6 +15,7 @@ include_directories(${BOOST_DI_ROOT}\\extension\\include)
 include_directories(${VCPKG_ROOT}\\include)
 include_directories("./proto")
 include_directories(${BOOST_ROOT})
+include_directories(${NLOHMANN})
 
 link_directories(${VCPKG_ROOT}\\lib)
 link_directories(${BOOST_ROOT}\\lib64-msvc-14.3)
@@ -54,9 +56,13 @@ add_executable(multipleTradeService main.cpp
     Auth/IAuthenticator.h
     Auth/Authenticator.h
     Auth/Authenticator.cpp
-    Auth/AuthorizationOptions.h
+    #Auth/AuthorizationOptions.h
     Auth/AuthorizationOptions.cpp
     Auth/IAuthorizer.h
     Auth/ConfigAuthorizer.h
-    Auth/ConfigAuthorizer.cpp)
+    Auth/ConfigAuthorizer.cpp
+    App/Config/ClientSecurity.h
+    App/Config/SecurityConfigLoader.h
+    Auth/SecurityOptionsValidator.h
+    Auth/SecurityOptionsValidator.cpp)
 

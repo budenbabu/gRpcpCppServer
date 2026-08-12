@@ -5,6 +5,7 @@
 #include <iostream>
 #include "../DI/ApplicationModule.h"
 
+
 #pragma comment(lib, "grpc.lib")
 #pragma comment(lib, "abseil_dll.lib")
 #pragma comment(lib, "cares.lib")
@@ -26,8 +27,7 @@ int main(int, char**){
         auto injector=ApplicationModule();
         auto& app=injector.create<Application&>();
         app.Run();
-
-        
+                        
         net::steady_timer timer(ioc,std::chrono::seconds(1));
         std::function<void(boost::system::error_code)> onTimere;
         onTimere=[&](boost::system::error_code ec){

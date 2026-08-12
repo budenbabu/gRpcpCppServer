@@ -58,8 +58,7 @@ enum SubscriptionType {
 }
 
 message SubscribeRequest {
-    uint64 login = 1;
-    string clientid=2;
+    uint64 login = 1;    
     SubscriptionType type=3;
 }
 

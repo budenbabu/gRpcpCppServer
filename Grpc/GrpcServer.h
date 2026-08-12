@@ -12,6 +12,7 @@
 #include "../Dispatcher/GrpcNotificationDispatcher.h"
 #include "../Auth/IAuthenticator.h"
 #include "../Auth/IAuthorizer.h"
+#include "../App/Config/SecurityConfigLoader.h"
 
 
 
@@ -28,7 +29,7 @@ class GrpcServer{
     GrpcSessionManager& m_sessionManager;
     GrpcNotificationDispatcher& m_dispatcher;
     IAuthenticator& m_auth;
-    IAuthorizer& m_author;
+    IAuthorizer& m_author;    
     notifier::NotifierService::AsyncService m_service;
     std::unique_ptr<grpc::ServerCompletionQueue> m_queue;
     std::unique_ptr<grpc::Server> m_server;

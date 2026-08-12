@@ -3,8 +3,14 @@
 // GrpcServer::GrpcServer(std::string host, std::uint16_t port, GrpcSessionManager & manager):
 //     m_host(std::move(host)),m_port(port),m_sessionManager(manager){}
 
-GrpcServer::GrpcServer(AppCofig &config, GrpcSessionManager &manager,IAuthenticator& auth,IAuthorizer& m_author,GrpcNotificationDispatcher& dispatcher):
-    m_host(config.m_host),m_port(config.m_port),m_sessionManager(manager),m_dispatcher(dispatcher),m_auth(auth),m_author(m_author){}
+GrpcServer::GrpcServer(AppCofig &config, GrpcSessionManager &manager,IAuthenticator& auth,IAuthorizer& m_author,
+    GrpcNotificationDispatcher& dispatcher)
+    : m_host(config.m_host),
+      m_port(config.m_port),
+      m_sessionManager(manager),
+      m_dispatcher(dispatcher),
+      m_auth(auth),
+      m_author(m_author){}
 
 GrpcServer::~GrpcServer()
 {
@@ -75,7 +81,7 @@ void GrpcServer::stop()
     }
     //m_server->Wait();
     //m_server.reset();
-    //m_queue.reset();
+    //m_queue.reset();    
     Logger::Info("[GRPC] Server Shutdown request completed");
 }
 

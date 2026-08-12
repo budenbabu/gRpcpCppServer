@@ -83,8 +83,8 @@ void GrpcSession::HandleMessage()
             using enum notifier::SubscriptionType;
 
             case SUBSCRIPTION_ALL:{
-                if(!m_author.CanSubscribeAll(request.clientid())){
-                    Logger::Info("[AUTHZ] Subscribe-all denied. Client=",request.clientid());                            
+                if(!m_author.CanSubscribeAll(m_clientId)){
+                    Logger::Info("[AUTHZ] Subscribe-all denied. Client=",m_clientId);                            
                     SendSubscriptionResponse(false,0,"Not authorized for all logins");                    
                     break;
                 }
@@ -97,8 +97,8 @@ void GrpcSession::HandleMessage()
                     SendSubscriptionResponse(false,0,"Login ID is invaild");
                     break;
                 }                
-                if(!m_author.CanSubscribe(request.clientid(),request.login())){
-                    Logger::Info("[AUTHZ] Subscription denied. Client=",request.clientid()," Login=",request.login());
+                if(!m_author.CanSubscribe(m_clientId,request.login())){
+                    Logger::Info("[AUTHZ] Subscription denied. Client=",m_clientId," Login=",request.login());
                     SendSubscriptionResponse(false,request.login(),"Not authorized for this login");                    
                     break;
                 }
@@ -282,20 +282,20 @@ void GrpcSession::Proceed(bool ok)
         return;
     }
 
-    if(!m_auth.Authentication(m_context)){
+    if(auto clientid=m_auth.Authentication(m_context); !clientid){
          Logger::Info("[AUTH] Authentication failed");
 
         m_context.TryCancel();
         m_stream.Finish(grpc::Status(grpc::StatusCode::UNAUTHENTICATED,"Authentication required"),&m_finishTag);
         return;
-    }
+    }else m_clientId=*clientid;
     m_authenticated=true;
     auto* next=new GrpcSession(m_service,m_completionQueue,m_manager,m_auth,m_author);
     next->start();
     m_sessionId=m_manager.Register(this);
     m_state=State::Conneted;
     m_register=true;
-    Logger::Info("[SESSION] Client connected. Id=", m_sessionId, " Active=", m_manager.Count());
+    Logger::Info("[SESSION] Client connected. Id=", m_sessionId, " Active=", m_manager.Count()," clientid: ",m_clientId);
     StartReading();   
 }
 

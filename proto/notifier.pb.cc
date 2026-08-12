@@ -92,10 +92,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 
 inline constexpr SubscribeRequest::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
-      : clientid_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        login_{::uint64_t{0u}},
+      : login_{::uint64_t{0u}},
         type_{static_cast< ::notifier::SubscriptionType >(0)},
         _cached_size_{0} {}
 
@@ -319,7 +316,6 @@ const ::uint32_t
         ~0u,  // no _split_
         ~0u,  // no sizeof(Split)
         PROTOBUF_FIELD_OFFSET(::notifier::SubscribeRequest, _impl_.login_),
-        PROTOBUF_FIELD_OFFSET(::notifier::SubscribeRequest, _impl_.clientid_),
         PROTOBUF_FIELD_OFFSET(::notifier::SubscribeRequest, _impl_.type_),
         ~0u,  // no _has_bits_
         PROTOBUF_FIELD_OFFSET(::notifier::HeartbeatResponse, _internal_metadata_),
@@ -352,8 +348,8 @@ static const ::_pbi::MigrationSchema
         {39, -1, -1, sizeof(::notifier::CoverPrice)},
         {51, -1, -1, sizeof(::notifier::Heartbeat)},
         {59, -1, -1, sizeof(::notifier::SubscribeRequest)},
-        {70, -1, -1, sizeof(::notifier::HeartbeatResponse)},
-        {80, -1, -1, sizeof(::notifier::SubscriptionResponse)},
+        {69, -1, -1, sizeof(::notifier::HeartbeatResponse)},
+        {79, -1, -1, sizeof(::notifier::SubscriptionResponse)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::notifier::_ClientMessage_default_instance_._instance,
@@ -382,23 +378,22 @@ const char descriptor_table_protodef_notifier_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "n_price\030\006 \001(\001\022\016\n\006action\030\007 \001(\t\"W\n\nCoverPr"
     "ice\022\020\n\010position\030\001 \001(\004\022\023\n\013cover_price\030\002 \001"
     "(\001\022\017\n\007lp_name\030\003 \001(\t\022\021\n\ttimestamp\030\004 \001(\003\"\013"
-    "\n\tHeartbeat\"]\n\020SubscribeRequest\022\r\n\005login"
-    "\030\001 \001(\004\022\020\n\010clientid\030\002 \001(\t\022(\n\004type\030\003 \001(\0162\032"
-    ".notifier.SubscriptionType\"7\n\021HeartbeatR"
-    "esponse\022\017\n\007success\030\001 \001(\010\022\021\n\ttimestamp\030\002 "
-    "\001(\003\"G\n\024SubscriptionResponse\022\017\n\007success\030\001"
-    " \001(\010\022\r\n\005login\030\002 \001(\004\022\017\n\007message\030\003 \001(\t*W\n\020"
-    "SubscriptionType\022\025\n\021SUBSCRIPTION_NONE\020\000\022"
-    "\026\n\022SUBSCRIPTION_LOGIN\020\001\022\024\n\020SUBSCRIPTION_"
-    "ALL\020\0022Q\n\017NotifierService\022>\n\006Stream\022\027.not"
-    "ifier.ClientMessage\032\027.notifier.ServerMes"
-    "sage(\0010\001b\006proto3"
+    "\n\tHeartbeat\"K\n\020SubscribeRequest\022\r\n\005login"
+    "\030\001 \001(\004\022(\n\004type\030\003 \001(\0162\032.notifier.Subscrip"
+    "tionType\"7\n\021HeartbeatResponse\022\017\n\007success"
+    "\030\001 \001(\010\022\021\n\ttimestamp\030\002 \001(\003\"G\n\024Subscriptio"
+    "nResponse\022\017\n\007success\030\001 \001(\010\022\r\n\005login\030\002 \001("
+    "\004\022\017\n\007message\030\003 \001(\t*W\n\020SubscriptionType\022\025"
+    "\n\021SUBSCRIPTION_NONE\020\000\022\026\n\022SUBSCRIPTION_LO"
+    "GIN\020\001\022\024\n\020SUBSCRIPTION_ALL\020\0022Q\n\017NotifierS"
+    "ervice\022>\n\006Stream\022\027.notifier.ClientMessag"
+    "e\032\027.notifier.ServerMessage(\0010\001b\006proto3"
 };
 static ::absl::once_flag descriptor_table_notifier_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_notifier_2eproto = {
     false,
     false,
-    1016,
+    998,
     descriptor_table_protodef_notifier_2eproto,
     "notifier.proto",
     &descriptor_table_notifier_2eproto_once,
@@ -2035,40 +2030,15 @@ SubscribeRequest::SubscribeRequest(::google::protobuf::Arena* arena)
   SharedCtor(arena);
   // @@protoc_insertion_point(arena_constructor:notifier.SubscribeRequest)
 }
-inline PROTOBUF_NDEBUG_INLINE SubscribeRequest::Impl_::Impl_(
-    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
-    const Impl_& from, const ::notifier::SubscribeRequest& from_msg)
-      : clientid_(arena, from.clientid_),
-        _cached_size_{0} {}
-
 SubscribeRequest::SubscribeRequest(
-    ::google::protobuf::Arena* arena,
-    const SubscribeRequest& from)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, _class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  SubscribeRequest* const _this = this;
-  (void)_this;
-  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  ::memcpy(reinterpret_cast<char *>(&_impl_) +
-               offsetof(Impl_, login_),
-           reinterpret_cast<const char *>(&from._impl_) +
-               offsetof(Impl_, login_),
-           offsetof(Impl_, type_) -
-               offsetof(Impl_, login_) +
-               sizeof(Impl_::type_));
-
-  // @@protoc_insertion_point(copy_constructor:notifier.SubscribeRequest)
+    ::google::protobuf::Arena* arena, const SubscribeRequest& from)
+    : SubscribeRequest(arena) {
+  MergeFrom(from);
 }
 inline PROTOBUF_NDEBUG_INLINE SubscribeRequest::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* arena)
-      : clientid_(arena),
-        _cached_size_{0} {}
+      : _cached_size_{0} {}
 
 inline void SubscribeRequest::SharedCtor(::_pb::Arena* arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -2087,7 +2057,6 @@ inline void SubscribeRequest::SharedDtor(MessageLite& self) {
   SubscribeRequest& this_ = static_cast<SubscribeRequest&>(self);
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
-  this_._impl_.clientid_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -2096,7 +2065,7 @@ inline void* SubscribeRequest::PlacementNew_(const void*, void* mem,
   return ::new (mem) SubscribeRequest(arena);
 }
 constexpr auto SubscribeRequest::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(SubscribeRequest),
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(SubscribeRequest),
                                             alignof(SubscribeRequest));
 }
 PROTOBUF_CONSTINIT
@@ -2127,15 +2096,15 @@ const ::google::protobuf::internal::ClassData* SubscribeRequest::GetClassData() 
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 3, 0, 42, 2> SubscribeRequest::_table_ = {
+const ::_pbi::TcParseTable<2, 2, 0, 0, 2> SubscribeRequest::_table_ = {
   {
     0,  // no _has_bits_
     0, // no _extensions_
     3, 24,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967288,  // skipmap
+    4294967290,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    3,  // num_field_entries
+    2,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     _class_data_.base(),
@@ -2149,9 +2118,7 @@ const ::_pbi::TcParseTable<2, 3, 0, 42, 2> SubscribeRequest::_table_ = {
     // uint64 login = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(SubscribeRequest, _impl_.login_), 63>(),
      {8, 63, 0, PROTOBUF_FIELD_OFFSET(SubscribeRequest, _impl_.login_)}},
-    // string clientid = 2;
-    {::_pbi::TcParser::FastUS1,
-     {18, 63, 0, PROTOBUF_FIELD_OFFSET(SubscribeRequest, _impl_.clientid_)}},
+    {::_pbi::TcParser::MiniParse, {}},
     // .notifier.SubscriptionType type = 3;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SubscribeRequest, _impl_.type_), 63>(),
      {24, 63, 0, PROTOBUF_FIELD_OFFSET(SubscribeRequest, _impl_.type_)}},
@@ -2161,18 +2128,12 @@ const ::_pbi::TcParseTable<2, 3, 0, 42, 2> SubscribeRequest::_table_ = {
     // uint64 login = 1;
     {PROTOBUF_FIELD_OFFSET(SubscribeRequest, _impl_.login_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kUInt64)},
-    // string clientid = 2;
-    {PROTOBUF_FIELD_OFFSET(SubscribeRequest, _impl_.clientid_), 0, 0,
-    (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // .notifier.SubscriptionType type = 3;
     {PROTOBUF_FIELD_OFFSET(SubscribeRequest, _impl_.type_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kOpenEnum)},
   }},
   // no aux_entries
   {{
-    "\31\0\10\0\0\0\0\0"
-    "notifier.SubscribeRequest"
-    "clientid"
   }},
 };
 
@@ -2183,7 +2144,6 @@ PROTOBUF_NOINLINE void SubscribeRequest::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  _impl_.clientid_.ClearToEmpty();
   ::memset(&_impl_.login_, 0, static_cast<::size_t>(
       reinterpret_cast<char*>(&_impl_.type_) -
       reinterpret_cast<char*>(&_impl_.login_)) + sizeof(_impl_.type_));
@@ -2210,14 +2170,6 @@ PROTOBUF_NOINLINE void SubscribeRequest::Clear() {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteUInt64ToArray(
                 1, this_._internal_login(), target);
-          }
-
-          // string clientid = 2;
-          if (!this_._internal_clientid().empty()) {
-            const std::string& _s = this_._internal_clientid();
-            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "notifier.SubscribeRequest.clientid");
-            target = stream->WriteStringMaybeAliased(2, _s, target);
           }
 
           // .notifier.SubscriptionType type = 3;
@@ -2252,11 +2204,6 @@ PROTOBUF_NOINLINE void SubscribeRequest::Clear() {
 
           ::_pbi::Prefetch5LinesFrom7Lines(&this_);
            {
-            // string clientid = 2;
-            if (!this_._internal_clientid().empty()) {
-              total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                              this_._internal_clientid());
-            }
             // uint64 login = 1;
             if (this_._internal_login() != 0) {
               total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(
@@ -2280,9 +2227,6 @@ void SubscribeRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const 
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  if (!from._internal_clientid().empty()) {
-    _this->_internal_set_clientid(from._internal_clientid());
-  }
   if (from._internal_login() != 0) {
     _this->_impl_.login_ = from._impl_.login_;
   }
@@ -2302,10 +2246,7 @@ void SubscribeRequest::CopyFrom(const SubscribeRequest& from) {
 
 void SubscribeRequest::InternalSwap(SubscribeRequest* PROTOBUF_RESTRICT other) {
   using std::swap;
-  auto* arena = GetArena();
-  ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.clientid_, &other->_impl_.clientid_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(SubscribeRequest, _impl_.type_)
       + sizeof(SubscribeRequest::_impl_.type_)

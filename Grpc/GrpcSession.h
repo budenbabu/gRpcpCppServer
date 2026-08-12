@@ -6,6 +6,7 @@
 #include "GrpcSessionManager.h"
 #include "../Auth/IAuthenticator.h"
 #include "../Auth/IAuthorizer.h"
+#include "../App/Config/SecurityConfigLoader.h"
 
 #pragma warning(push)
 #pragma warning(disable: 4251)
@@ -20,13 +21,14 @@ using Stream=grpc::ServerAsyncReaderWriter<notifier::ServerMessage,notifier::Cli
 
 class GrpcSession final : public ICompletionHandler{
 
+    std::string m_clientId;
     notifier::NotifierService::AsyncService& m_service;
     grpc::ServerCompletionQueue& m_completionQueue;
     grpc::ServerContext m_context;
     Stream m_stream;
     GrpcSessionManager& m_manager;
     IAuthenticator& m_auth;
-    IAuthorizer& m_author;
+    IAuthorizer& m_author;    
     notifier::ClientMessage m_request;
     std::deque<notifier::ServerMessage> m_writeMessages;
     State m_state{State::Create};
@@ -34,7 +36,7 @@ class GrpcSession final : public ICompletionHandler{
     bool m_register{false};
     bool m_authenticated{false};
     std::atomic_bool m_serverShuttingDown{false};
-
+    
     bool m_readPending{false};
     bool m_writePending{false};    
     Clock::time_point m_lastActivity{Clock::now()};
